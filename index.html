@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Акылай ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Эффект падающих сердечек -->
+    <div class="hearts-background" id="heartsContainer"></div>
+
+    <div class="container">
+        <header>
+            <h1>Акылай, это всё для тебя ✨</h1>
+            <p class="subtitle">Слова, которые идут от самого сердца...</p>
+        </header>
+
+        <!-- Блок с карточками-признаниями -->
+        <div class="cards-grid">
+            <div class="card">
+                <span class="icon">❤️</span>
+                <h3>Акылай, я люблю тебя</h3>
+                <p>Ты — самое лучшее, что случилось со мной. Твоя улыбка делает мой мир ярче каждый день.</p>
+            </div>
+
+            <div class="card">
+                <span class="icon">🙏</span>
+                <h3>Акылай, прости меня</h3>
+                <p>Я слишком погорячился и совершил ошибку и очень жалею об этом. Мне ужасно не хватает твоего тепла.</p>
+            </div>
+
+            <div class="card">
+                <span class="icon">💎</span>
+                <h3>Ты мне очень дорога</h3>
+                <p>Ни один человек в мире не заменит мне тебя. Твое доверие и присутствие — это моя главная ценность.</p>
+            </div>
+
+            <div class="card">
+                <span class="icon">🌟</span>
+                <h3>Ты особенная</h3>
+                <p>Твоя доброта, твоя красота и твоя душа восхищают меня. Я хочу всегда быть рядом.</p>
+            </div>
+        </div>
+
+        <!-- Отдельная кнопка для извинений -->
+        <div class="action-zone">
+            <button class="apology-btn" onclick="openModal()">👉 Нажми сюда, пожалуйста 👈</button>
+        </div>
+    </div>
+
+    <!-- Модальное (всплывающее) окно с искренним извинением -->
+    <div class="modal-overlay" id="apologyModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Моё искреннее извинение... 🥺</h2>
+            <div class="modal-text">
+                <p>Дорогая Акылай, я пишу это потому, что мне действительно очень жаль. Я знаю, что мог ранить твои чувства, и это последнее, чего я бы хотел на свете.</p>
+                <p>Пожалуйста, прости меня за мою глупость/ошибку. Я очень ценю всё, что между нами есть, и готов сделать всё возможное, чтобы вернуть твою улыбку и твое доверие.</p>
+                <p>Давай оставим всё плохое позади? Перевернем эту страницу вместе? Ты мне безумно нужна. 🌸</p>
+            </div>
+            <button class="close-modal-btn" onclick="closeModal()">Я всё понял(а) / Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Скрипт для работы кнопки и анимации сердечек -->
+    <script>
+        // Открытие и закрытие окна извинений
+        function openModal() {
+            document.getElementById('apologyModal').classList.add('active');
+        }
+        function closeModal() {
+            document.getElementById('apologyModal').classList.remove('active');
+        }
+
+        // Автоматическое создание падающих сердечек
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-element');
+            heart.innerText = '❤️';
+            
+            // Случайный размер и позиция
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's'; // от 3 до 6 секунд
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            
+            container.appendChild(heart);
+            
+            // Удаляем сердечко после окончания анимации, чтобы не перегружать сайт
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Создавать сердечко каждые 400 миллисекунд
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
